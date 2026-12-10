@@ -6,17 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tech by Hux | Freelance Tech Handyman</title>
   <meta name="description" content="Automation, data and web development. Pay what you feel the project is worth.">
+  <link rel="canonical" href="https://techbyhux.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tech by Hux | Freelance Tech Handyman">
   <meta property="og:description" content="Automate the tedious. Simplify the complex. Here's a link to my card for more info.">
-  <meta property="og:url" content="https://techbyhux.github.io">
+  <meta property="og:url" content="https://techbyhux.github.io/">
   <meta property="og:image" content="https://techbyhux.github.io/previewLogo.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tech by Hux - Freelance Tech Handyman">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <meta name="theme-color" content="#101D2A">
-
   <style>
     * {
       box-sizing: border-box
@@ -661,13 +660,14 @@
     if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe(stage);
     window.addEventListener('resize', fitCard);
 
+    const SHARE_URL = 'https://techbyhux.github.io/?:';
     const PAYMENT_URL = 'https://revolut.me/huxley_l';
     if (PAYMENT_URL) { const p = document.getElementById('payment'); p.href = PAYMENT_URL; p.textContent = 'Revolut'; }
     const card = document.getElementById('card'), front = document.getElementById('front'), back = document.getElementById('back'); let flipped = false, locked = false;
     function flipCard() { if (locked) return; const old = flipped ? back : front; const focusInside = old.contains(document.activeElement); flipped = !flipped; card.classList.toggle('flipped', flipped); front.inert = flipped; back.inert = !flipped; front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped)); if (focusInside) (flipped ? back : front).querySelector('.flip-hint').focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { locked = true; card.classList.add('flipping'); stage.classList.add('is-flipping'); setTimeout(() => { locked = false; card.classList.remove('flipping'); stage.classList.remove('is-flipping'); }, 560); } }
     front.setAttribute('aria-hidden', 'false'); back.setAttribute('aria-hidden', 'true');
     for (const face of [front, back]) { face.querySelector('.flip-hint').addEventListener('click', flipCard); face.addEventListener('click', e => { if (e.target.closest('a,button,input,select,textarea,label,details,.bank,.message-box,.contact-row')) return; if (window.getSelection()?.toString()) return; const near = [...face.querySelectorAll('a,button,.message-box')].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14; }); if (!near) flipCard(); }); const status = document.createElement('p'); status.className = 'status'; status.setAttribute('aria-live', 'polite'); face.querySelector('.flip-hint').before(status); }
-    for (const shareIcon of document.querySelectorAll('.card-export-control')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'Tech by Hux contact\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
+    for (const shareIcon of document.querySelectorAll('.card-export-control')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = SHARE_URL; const fullText = 'Tech by Hux contact\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
     document.getElementById('copy-bank').addEventListener('click', async () => { const status = document.querySelector('.bank-status'); try { await navigator.clipboard.writeText('Beneficiary: Huxley Lewis\nSort code: 23-01-20\nAccount number: 90115732'); status.textContent = 'Bank details copied.'; } catch { status.textContent = 'Select and copy the details above.'; } });
 
     const bankToggle = document.getElementById('bank-toggle'), bankPanel = document.getElementById('bank-panel'); bankToggle.addEventListener('click', () => { const open = bankToggle.getAttribute('aria-expanded') === 'true'; bankToggle.setAttribute('aria-expanded', String(!open)); bankPanel.classList.toggle('hidden', open); });

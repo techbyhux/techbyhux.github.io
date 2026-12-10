@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech by Hux | Freelance Tech Handyman</title>
+  <meta name="description" content="Automation, data and web development. Pay what you feel the project is worth.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tech by Hux | Freelance Tech Handyman">
+  <meta property="og:description" content="Automate the tedious. Simplify the complex. Here's a link to my card for more info.">
+  <meta property="og:url" content="https://techbyhux.github.io/Card/">
+  <meta property="og:image" content="https://techbyhux.github.io/Card/previewLogo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tech by Hux - Freelance Tech Handyman">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta name="theme-color" content="#101D2A">
+
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #0a131c;
+      color: #f4f8fa;
+      font: 16px/1.5 system-ui, sans-serif;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px
+    }
+
+    main {
+      width: min(100%, 540px)
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: #39f4cd;
+      font-weight: 700
+    }
+
+    .shell {
+      perspective: 1400px
+    }
+
+    .card {
+      position: relative;
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg)
+    }
+
+    .face {
+      grid-area: 1/1;
+      background: #101d2a;
+      border: 1px solid #344957;
+      border-radius: 24px;
+      padding: 28px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 18px 65px #0005;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .back {
+      transform: rotateY(180deg)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .brand svg {
+      width: 68px;
+      flex: none
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      line-height: 1.1
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -.045em
+    }
+
+    h2 {
+      font-size: 27px;
+      letter-spacing: -.03em
+    }
+
+    .muted {
+      color: #b9c9d4
+    }
+
+    .rule {
+      height: 1px;
+      background: #344957
+    }
+
+    .contact {
+      display: grid;
+      gap: 8px
+    }
+
+    .contact a {
+      color: #f4f8fa;
+      text-decoration: none;
+      overflow-wrap: anywhere
+    }
+
+    .contact a:hover {
+      text-decoration: underline
+    }
+
+    .services {
+      display: grid;
+      gap: 12px
+    }
+
+    .services div {
+      display: flex;
+      gap: 14px
+    }
+
+    .services b {
+      color: #39f4cd;
+      font-size: 13px;
+      padding-top: 3px
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 14px
+    }
+
+    button,
+    .btn {
+      font: inherit;
+      font-weight: 650;
+      border: 1px solid #344957;
+      background: #101d2a;
+      color: #f4f8fa;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .primary {
+      background: #39f4cd;
+      color: #071522;
+      border-color: #39f4cd
+    }
+
+    .wide {
+      grid-column: 1/-1
+    }
+
+    .small {
+      font-size: 12px;
+      text-align: center;
+      color: #9cafbd;
+      margin-top: 16px
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #39f4cd;
+      outline-offset: 4px
+    }
+
+    .support {
+      background: #0c1823;
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .support strong {
+      color: #39f4cd
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .card {
+        transition: none
+      }
+    }
+
+.face {
+      cursor: pointer;
+      gap: 14px
+    }
+
+    .face[inert] {
+      pointer-events: none
+    }
+
+    .actions {
+      margin-top: 0
+    }
+
+    .contact a {
+      display: block;
+      padding: 5px 0;
+      color: #39f4cd;
+      width: fit-content
+    }
+
+    .flip-hint {
+      margin-top: auto;
+      border: 0;
+      background: transparent;
+      color: #9cafbd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 0 0
+    }
+
+    .flip-hint svg {
+      width: 23px;
+      height: 23px;
+      color: #39f4cd;
+      animation: hint 3s ease-in-out infinite
+    }
+
+    .face:hover .flip-hint {
+      color: #f4f8fa
+    }
+
+    @keyframes hint {
+
+      0%,
+      65%,
+      100% {
+        transform: rotate(0)
+      }
+
+      80% {
+        transform: rotate(35deg)
+      }
+
+      90% {
+        transform: rotate(-8deg)
+      }
+    }
+
+    .card.flipping {
+      pointer-events: none
+    }
+
+    .face .btn,
+    .face button:not(.flip-hint) {
+      min-height: 44px
+    }
+
+    .status {
+      min-height: 1.5em;
+      text-align: center;
+      color: #b9c9d4;
+      font-size: 12px;
+      margin: 0
+    }
+
+    .status:empty {
+      display: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .flip-hint svg {
+        animation: none
+      }
+    }
+
+.bank {
+      background: #0c1823;
+      border: 1px solid #344957;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: default;
+      user-select: text
+    }
+
+    .bank summary {
+      cursor: pointer;
+      color: #39f4cd;
+      font-weight: 650;
+      padding: 3px 0
+    }
+
+    .bank dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 12px;
+      margin: 12px 0;
+      font-size: 14px
+    }
+
+    .bank dt {
+      color: #b9c9d4
+    }
+
+    .bank dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums
+    }
+
+    .bank .btn {
+      width: 100%;
+      font-size: 14px
+    }
+
+    .bank-status {
+      font-size: 12px;
+      color: #b9c9d4;
+      margin-top: 6px
+    }
+
+    .bank-status:empty {
+      display: none
+    }
+
+    .message-box {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      background: #0c1823;
+      border: 1px solid #344957;
+      border-radius: 12px;
+      cursor: default
+    }
+
+    .message-box label {
+      font-size: 14px;
+      font-weight: 650;
+      color: #39f4cd
+    }
+
+    .message-box textarea {
+      width: 100%;
+      min-height: 85px;
+      resize: vertical;
+      border: 1px solid #344957;
+      border-radius: 8px;
+      padding: 10px;
+      background: #101d2a;
+      color: #f4f8fa;
+      font: inherit;
+      font-size: 16px;
+      cursor: text
+    }
+
+    .message-box textarea:focus-visible {
+      outline: 2px solid #39f4cd;
+      outline-offset: 2px
+    }
+
+    .message-box .actions {
+      margin: 0
+    }
+
+    .message-box button {
+      font-size: 13px;
+      padding: 8px
+    }
+
+    .message-box button:disabled {
+      opacity: .45;
+      cursor: default
+    }
+
+    .message-note {
+      font-size: 12px;
+      color: #b9c9d4
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: default
+    }
+
+    .contact-row a {
+      min-width: 0
+    }
+
+    .face .copy-contact {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      padding: 0;
+      color: #39f4cd;
+      background: transparent;
+      border: 1px solid #344957
+    }
+
+    .copy-contact:hover,
+    .copy-contact.copied {
+      background: #203b40
+    }
+
+    .copy-contact.copied {
+      color: #f4f8fa
+    }
+
+    .contact-status {
+      font-size: 12px;
+      color: #39f4cd;
+      min-height: 1.5em
+    }
+
+    .contact-status:empty {
+      display: none
+    }
+
+    .payment-section {
+      display: grid;
+      gap: 8px
+    }
+
+    .payment-note {
+      font-size: 13px
+    }
+
+    .payment-section .actions {
+      margin: 0
+    }
+
+    .payment-section .bank {
+      margin-top: 4px
+    }
+
+    .message-box textarea {
+      min-height: 72px
+    }
+.back {
+      gap: 12px
+    }
+
+    .back .services {
+      gap: 7px
+    }
+
+    .back h2 {
+      font-size: 24px
+    }
+
+    .back .message-box {
+      padding: 10px
+    }
+
+    .back .message-box .actions button {
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    /* Fixed design canvas, uniformly scaled to the available screen width. */
+    main { isolation: isolate; position: relative; width: min(100%, 540px); height: 660px; }
+    .shell { z-index: 0; position: absolute; top: 0; left: 0; width: 540px; height: 660px; transform-origin: top left; }
+    .card { width: 540px; height: 660px; grid-template: 660px / 540px; }
+    .face { position: relative; width: 540px; height: 660px; padding: 28px; }
+    h1 { font-size: 42px; }
+    .brand { padding-right: 52px; }
+    .back > .eyebrow { padding-right: 52px; min-height: 26px; }
+    .card-export-control:hover { background: #203b40; }
+    .front .actions { grid-template-columns: 1fr; }
+    .message-box textarea { resize: none; height: 76px; }
+    .payment-section { position: relative; }
+    .payment-section .bank { position: absolute; z-index: 2; bottom: 54px; left: 0; right: 0; margin: 0; box-shadow: 0 8px 32px #0009; }
+    .status { position: absolute; bottom: 50px; left: 28px; right: 28px; background: #0c1823; border-radius: 8px; padding: 5px; z-index: 3; }
+    .contact-status { position: absolute; right: 54px; bottom: 0; background: #101d2a; padding: 2px 5px; }
+    .contact { position: relative; }
+    .face .flip-hint { flex-shrink: 0; }
+    .face .rule { flex-shrink: 0; }
+      .contact .save-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; padding: 0; border: 1px solid #344957; border-radius: 12px; }
+    .contact .save-icon:hover { background: #203b40; }
+    .contact-heading { min-height: 44px; }
+    body { overflow-x: clip; }
+
+    /* Mobile typography and tap behaviour. */
+    body { padding: 12px 8px; grid-template-columns: minmax(0,1fr); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .face { font-size: 20px; line-height: 1.32; gap: 12px; padding: 26px; }
+    .name { font-size: 34px; }
+    .brand svg { width: 68px; }
+    .eyebrow { font-size: 14px; letter-spacing: .11em; }
+    h1 { font-size: 44px; }
+    .back h2 { font-size: 30px; }
+    .back { gap: 10px; }
+    .back > .eyebrow { min-height: 26px; }
+    .services b { font-size: 16px; }
+    .back .services { gap: 6px; }
+    .message-box label, .payment-note { font-size: 17px; }
+    .message-box textarea { font-size: 20px; height: 78px; min-height: 78px; }
+    .message-box button { font-size: 17px; }
+    .flip-hint { font-size: 16px; padding-top: 6px; }
+    .contact { gap: 4px; }
+    .contact-row a { padding: 2px 0; }
+    .bank dl, .bank .btn { font-size: 18px; }
+    .status, .contact-status, .bank-status { font-size: 15px; }
+    .card, .face, .card-export-control { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .card { touch-action: manipulation; }
+    .face textarea, .face input, .face .bank dd, .face .contact-row a:not(.save-icon) { -webkit-user-select: text; user-select: text; }
+    .face button, .face a { -webkit-tap-highlight-color: transparent; }
+    .face svg { -webkit-user-drag: none; }
+    @media (min-width: 600px) { body { padding: 24px 16px; } }
+
+    .brand { padding-right: 0; }
+    .brand .card-export-control { align-self: flex-start; }
+    .brand > div { flex: 1; min-width: 0; }
+    .back-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .back-header .eyebrow { flex: 1; }
+    .face .card-export-control { position: static; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; color: #39f4cd; border: 1px solid #344957; background: #101d2a; }
+    .face .card-export-control svg { width: 21px; height: 21px; display: block; pointer-events: none; }
+    .back-header { height: 26px; flex-shrink: 0; }
+    .back-header .card-export-control { align-self: flex-start; }
+    .back h2 { padding-right: 50px; }
+
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="shell">
+      <div class="card" id="card">
+        <section class="face front" id="front" aria-label="Front of card">
+          
+          <div class="brand"><svg viewBox="0 0 184 184" aria-hidden="true">
+              <circle cx="92" cy="92" r="87" fill="#071522" stroke="#39F4CD" stroke-width="5" />
+              <path d="M49 61 H65 L58 87 H82 L89 61 H105 L90 123 H74 L79 100 H55 L49 123 H33 Z" fill="#F4F8FA" />
+              <path d="M97 111 H139 L136 123 H94 Z" fill="#39F4CD" />
+            </svg>
+            <div>
+              <div class="name">Tech by Hux</div>
+              <div class="eyebrow">Freelance Tech Handyman</div>
+            </div>
+            <button type="button" class="card-export-control" aria-label="Share card" title="Share card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#39f4cd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button>
+          </div>
+          <div class="rule"></div>
+          <h1>Automate the tedious.<br>Simplify the complex.</h1>
+          <p class="muted">Practical tech solutions that make work faster and easier.</p>
+          <div class="eyebrow">Automation / Data / Web development</div>
+          <p class="muted">£ Donate what you feel my work is worth and help me save for university. Thank you!</p>
+          <div class="rule"></div>
+          <div class="contact"><div class="contact-row contact-heading"><strong>Huxley</strong><a class="save-icon" href="contact.vcf" download aria-label="Save contact" title="Save contact"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 9-5.2M18 11v9m-4-4 4 4 4-4"/></svg></a></div>
+            <div class="contact-row"><a href="tel:+447864139336">+44 7864 139336</a><button type="button"
+                class="copy-contact" data-copy="+447864139336" aria-label="Copy phone number"
+                title="Copy phone number"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg></button></div>
+            <div class="contact-row"><a href="mailto:techbyhux@gmail.com">techbyhux@gmail.com</a><button type="button"
+                class="copy-contact" data-copy="techbyhux@gmail.com" aria-label="Copy email address"
+                title="Copy email address"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg></button></div>
+            <p class="contact-status" role="status" aria-live="polite"></p>
+          </div>
+          <button class="flip-hint" aria-label="Flip to services"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 8a8 8 0 0 0-14-2L3 9m0-6v6h6M4 16a8 8 0 0 0 14 2l3-3m0 6v-6h-6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg> Tap card to see services</button>
+        </section>
+        <section class="face back" id="back" aria-label="Back of card" inert>
+          
+          <div class="back-header"><div class="eyebrow">Tech by Hux / Services</div><button type="button" class="card-export-control" aria-label="Share card" title="Share card"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#39f4cd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+          <h2>What can I help with?</h2>
+          <div class="services">
+            <div><b>01</b><span>Workflow automation and time-saving tools</span></div>
+            <div><b>02</b><span>Data collection, sorting, cleaning and transformation</span></div>
+            <div><b>03</b><span>JavaScript and web development</span></div>
+          </div>
+          <div class="rule"></div>
+          <div class="message-box"><label for="project-message">Tell me about your project</label><textarea
+              id="project-message" rows="2" maxlength="2000" placeholder="What could I help you with?"></textarea>
+            <div class="actions"><button type="button" class="primary" id="send-wa">WhatsApp</button><button
+                type="button" id="send-email">Email</button></div>
+          </div>
+          <div class="rule"></div>
+          <div class="payment-section">
+            <p class="muted payment-note">£ Donate what you feel my work is worth and help me save for university. Thank you!</p>
+            <div class="actions"><a class="btn primary" id="payment" href="https://revolut.me/huxley_l" target="_blank"
+                rel="noopener noreferrer">Revolut</a><button type="button" id="bank-toggle" aria-expanded="false"
+                aria-controls="bank-panel">Bank transfer</button></div>
+            <div class="bank hidden" id="bank-panel">
+              <dl>
+                <dt>Beneficiary</dt>
+                <dd>Huxley Lewis</dd>
+                <dt>Sort code</dt>
+                <dd>23-01-20</dd>
+                <dt>Account number</dt>
+                <dd>90115732</dd>
+              </dl><button type="button" class="btn" id="copy-bank">Copy bank details</button>
+              <p class="bank-status" aria-live="polite"></p>
+            </div>
+          </div>
+          <button class="flip-hint"
+            aria-label="Flip to front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M20 8a8 8 0 0 0-14-2L3 9m0-6v6h6M4 16a8 8 0 0 0 14 2l3-3m0 6v-6h-6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg> Tap card to return</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const stage = document.querySelector('main');
+    const shell = document.querySelector('.shell');
+    function fitCard() {
+      const scale = Math.min(1, stage.clientWidth / 540);
+      stage.style.setProperty("--card-scale", scale);
+      shell.style.transform = `scale(${scale})`;
+      stage.style.height = `${660 * scale}px`;
+    }
+    fitCard();
+    if ('ResizeObserver' in window) new ResizeObserver(fitCard).observe(stage);
+    window.addEventListener('resize', fitCard);
+
+    const PAYMENT_URL = 'https://revolut.me/huxley_l';
+    if (PAYMENT_URL) { const p = document.getElementById('payment'); p.href = PAYMENT_URL; p.textContent = 'Revolut'; }
+    const card = document.getElementById('card'), front = document.getElementById('front'), back = document.getElementById('back'); let flipped = false, locked = false;
+    function flipCard() { if (locked) return; const old = flipped ? back : front; const focusInside = old.contains(document.activeElement); flipped = !flipped; card.classList.toggle('flipped', flipped); front.inert = flipped; back.inert = !flipped; front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped)); if (focusInside) (flipped ? back : front).querySelector('.flip-hint').focus({ preventScroll: true }); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { locked = true; card.classList.add('flipping'); stage.classList.add('is-flipping'); setTimeout(() => { locked = false; card.classList.remove('flipping'); stage.classList.remove('is-flipping'); }, 560); } }
+    front.setAttribute('aria-hidden', 'false'); back.setAttribute('aria-hidden', 'true');
+    for (const face of [front, back]) { face.querySelector('.flip-hint').addEventListener('click', flipCard); face.addEventListener('click', e => { if (e.target.closest('a,button,input,select,textarea,label,details,.bank,.message-box,.contact-row')) return; if (window.getSelection()?.toString()) return; const near = [...face.querySelectorAll('a,button,.message-box')].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14; }); if (!near) flipCard(); }); const status = document.createElement('p'); status.className = 'status'; status.setAttribute('aria-live', 'polite'); face.querySelector('.flip-hint').before(status); }
+    for (const shareIcon of document.querySelectorAll('.card-export-control')) shareIcon.addEventListener('click', async () => { const status = (flipped ? back : front).querySelector('.status'); if (location.protocol === 'file:') { status.textContent = 'Publish the card online before sharing its link.'; return; } const url = document.querySelector('meta[property="og:url"]').content; const fullText = 'Tech by Hux contact\n' + url + '\n\nPhone: +44 7864 139336\nEmail: techbyhux@gmail.com'; try { if (navigator.share) { await navigator.share({ text: fullText }); } else if (navigator.clipboard) { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } else { location.href = 'https://wa.me/?text=' + encodeURIComponent(fullText); } } catch (e) { if (e.name !== 'AbortError') { try { await navigator.clipboard.writeText(fullText); status.textContent = 'Card and contact details copied.'; } catch { status.textContent = 'Unable to share. Copy the address and contact details manually.'; } } } });
+    document.getElementById('copy-bank').addEventListener('click', async () => { const status = document.querySelector('.bank-status'); try { await navigator.clipboard.writeText('Beneficiary: Huxley Lewis\nSort code: 23-01-20\nAccount number: 90115732'); status.textContent = 'Bank details copied.'; } catch { status.textContent = 'Select and copy the details above.'; } });
+
+    const bankToggle = document.getElementById('bank-toggle'), bankPanel = document.getElementById('bank-panel'); bankToggle.addEventListener('click', () => { const open = bankToggle.getAttribute('aria-expanded') === 'true'; bankToggle.setAttribute('aria-expanded', String(!open)); bankPanel.classList.toggle('hidden', open); });
+    const message = document.getElementById('project-message');
+    const sendWA = document.getElementById('send-wa'), sendEmail = document.getElementById('send-email');
+    function syncMessage() { const empty = !message.value.trim(); sendWA.textContent = empty ? "WhatsApp" : "Send to WhatsApp"; sendEmail.textContent = empty ? "Email" : "Send by email"; }
+    message.addEventListener('input', syncMessage); window.addEventListener('pageshow', syncMessage); syncMessage();
+    sendWA.addEventListener('click', () => { const body = message.value.trim(); location.href = 'https://wa.me/447864139336' + (body ? '?text=' + encodeURIComponent(body) : ''); });
+    sendEmail.addEventListener('click', () => { const body = message.value.trim(); location.href = 'mailto:techbyhux@gmail.com' + (body ? '?subject=' + encodeURIComponent('Tech by Hux - Project enquiry') + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n')) : ''); });
+
+    for (const button of document.querySelectorAll('.copy-contact')) { button.addEventListener('click', async e => { e.stopPropagation(); const status = document.querySelector('.contact-status'); try { await navigator.clipboard.writeText(button.dataset.copy); status.textContent = button.getAttribute('aria-label').replace('Copy ', '') + ' copied.'; button.classList.add('copied'); setTimeout(() => button.classList.remove('copied'), 1400); } catch { status.textContent = 'Copy unavailable. Select and copy the contact detail manually.'; } }); }
+  </script>
+</body>
+
+</html>
